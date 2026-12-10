@@ -104,7 +104,7 @@ HOME_STYLE = """
 """
 
 def patch_home(page):
-    if not re.search(r'<form\b', page) and 'class="trent-contact-section"' in page:
+    if not re.search(r'<form\b', page) and 'trent-contact-section' in page and 'toogrouppaco' in page:
         return ld_patch(page)
     if re.search(r'<form\b', page) is None:
         raise RuntimeError("Homepage has no form but contact configuration is unknown; refuse unsafe replacement")
@@ -149,7 +149,7 @@ if(menu&&hamb){hamb.addEventListener('click',()=>{const active=menu.classList.to
                   + link("trent-header-wa", wa(), "WhatsApp ↗")
                   + link("trent-header-instagram", INSTA, "Instagram ↗")
                   + '</div>')
-        page, n = re.subn(r'(?=<button class="hamb"\b)', lambda _: header, page, count=1)
+        page, n = re.subn(r'(?=<button class="hamb")', lambda _: header, page, count=1)
         if n != 1:
             # Header may have a different mobile menu markup. Main CTA is already direct.
             pass
