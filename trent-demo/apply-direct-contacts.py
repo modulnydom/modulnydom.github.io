@@ -142,17 +142,7 @@ def patch_home(page):
 if(menu&&hamb){hamb.addEventListener('click',()=>{const active=menu.classList.toggle('isopen');hamb.setAttribute('aria-expanded',active?'true':'false')});menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('isopen');hamb.setAttribute('aria-expanded','false')}));}
 """
     page = page[:start] + menu + page[cards:request] + "\n" + page[end:]
-    # Keep original header layout but provide visible direct channels.
-    if "trent-header-contacts" not in page:
-        header = ('<div class="trent-header-contacts">'
-                  + link("trent-header-phone", TEL, PHONE)
-                  + link("trent-header-wa", wa(), "WhatsApp ↗")
-                  + link("trent-header-instagram", INSTA, "Instagram ↗")
-                  + '</div>')
-        page, n = re.subn(r'(?=<button class="hamb")', lambda _: header, page, count=1)
-        if n != 1:
-            # Header may have a different mobile menu markup. Main CTA is already direct.
-            pass
+    # Preserve approved header geometry; existing header CTA is converted into a WhatsApp link.
     if 'class="trent-direct-details"' not in page:
         page = page.replace("</footer>", footer_contacts("аренда спецтехники") + "</footer>", 1)
     if "TRENT business contacts;" not in page:
