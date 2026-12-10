@@ -103,9 +103,9 @@ def main():
         before = page.read_text(encoding="utf-8")
         if before.count("</header>") != 1 or before.count("</head>") != 1:
             raise SystemExit("Unexpected HTML; no changes made: " + str(page))
-        if MARKER in before and 'class="trent-visible-contacts"' in before:
+        if 'class="trent-visible-contacts"' in before:
             after = before
-        elif MARKER in before or 'class="trent-visible-contacts"' in before:
+        elif MARKER in before:
             raise SystemExit("Partially modified HTML; no changes made: " + str(page))
         else:
             after = before.replace("</header>", "</header>" + STRIP, 1)
