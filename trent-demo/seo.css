@@ -24,3 +24,20 @@
 .rent-quick-contact .rent-quick-actions{width:100%;display:grid;grid-template-columns:1fr 1fr}
 .rent-quick-contact .rent-quick-actions>a{justify-content:center}
 }
+
+/* TRENT direct business contact actions — replaces all rental lead forms */
+.trent-direct-contacts{background:#171e19;color:#f7f8f4;border-top:4px solid #ffbf18}
+.trent-direct-contacts .trent-eyebrow{display:block;color:#ffca24;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.11em;margin-bottom:14px}
+.trent-direct-contacts h2{font-size:clamp(26px,3vw,40px);color:#fff;max-width:900px;letter-spacing:-.045em}
+.trent-direct-contacts p{color:#d2dad0}
+.trent-direct-phone{display:inline-block;margin:12px 0 0;color:#ffca25;font-size:clamp(29px,3.8vw,46px);font-weight:800;letter-spacing:-.04em;line-height:1.15}
+.trent-direct-contacts .trent-legal-address{margin-top:16px;color:#dde3dc;font-size:13px;max-width:950px}
+.trent-direct-contacts .trent-legal-address strong{color:#ffc325}
+.trent-direct-buttons{display:flex;flex-wrap:wrap;gap:12px;margin-top:25px}
+.trent-direct-buttons a{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:13px 22px;border-radius:9px;font-size:13px;font-weight:800;text-align:center}
+.trent-button-wa{background:#ffc21d;color:#131712}.trent-button-wa:hover{background:#ffd55e}
+.trent-button-call{border:1px solid #c0c9bb;color:#fff;background:#2a342c}
+.trent-button-ig{background:#30393a;border:1px solid #828b83;color:#fff}
+.trent-direct-details{display:flex;gap:13px;flex-wrap:wrap;margin:12px auto 0;max-width:1280px;width:calc(100% - 48px);font-size:12px;color:#d4dbd1;align-items:center}
+.trent-direct-details a{font-weight:800;color:#ffd14a}.trent-direct-details span{flex-basis:100%;color:#bfcabe}
+@media(max-width:600px){.trent-direct-contacts .shell{width:calc(100% - 30px)}.trent-direct-buttons{display:grid;grid-template-columns:1fr;gap:9px}.trent-direct-buttons a{width:100%}.trent-direct-phone{font-size:30px}.trent-direct-details{width:calc(100% - 30px);gap:10px}}
